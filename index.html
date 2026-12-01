@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/zzz-icon.svg">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
-<title>Nöbet Asistanı · Kasım 2026</title>
+<title>Nöbet Asistanı · Aralık 2026</title>
 <style>
 :root{color-scheme:light;--bg:#f3f6fb;--surface:#fff;--surface2:#f7f9fc;--line:#e1e7f0;--text:#172438;--muted:#718096;--navy:#213b60;--blue:#eaf2ff;--blueText:#28548c;--teal:#e8f7f1;--tealText:#247455;--gold:#fff5df;--goldText:#8b641b;--shadow:0 8px 24px rgba(30,52,80,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,7 +20,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:#e8effa;color:#294e7c;display:grid;place-items:center;font-size:21px}
 h1{font-size:22px;letter-spacing:.2px;margin:0;font-weight:800}.sub{font-size:13px;color:var(--muted);margin-top:3px}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);background:white;color:var(--navy);border-radius:10px;padding:9px 12px;font-weight:650;font-size:14px;cursor:pointer}.pill.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.pill:hover{filter:brightness(.97)}
-.toolbar{display:flex;gap:6px;margin-bottom:13px}.toolbar input,.toolbar select,.editor input,.editor select{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font:inherit;outline:none;min-width:0}.toolbar input{flex:1}.toolbar select{width:145px}.toolbar input:focus,.toolbar select:focus,.editor input:focus,.editor select:focus{border-color:#8db2e8;box-shadow:0 0 0 3px #eaf2ff}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(230px,.72fr);gap:6px;margin-bottom:13px;align-items:stretch}.toolbar input,.toolbar select,.editor input,.editor select{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font:inherit;outline:none;min-width:0}.toolbar input{flex:1}.toolbar select{width:100%;min-width:0}.toolbar input:focus,.toolbar select:focus,.editor input:focus,.editor select:focus{border-color:#8db2e8;box-shadow:0 0 0 3px #eaf2ff}
 .tabs{display:flex;gap:5px;background:#e9eef5;padding:4px;border-radius:12px;margin-bottom:15px}.tabs button{border:0;background:transparent;color:#64748b;padding:9px 13px;border-radius:9px;font-weight:650;font-size:12px;cursor:pointer}.tabs button.active{background:white;color:var(--navy);box-shadow:0 1px 4px #1e355012}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}.metric b{display:block;font-size:21px;color:var(--navy)}.metric span{font-size:11px;color:var(--muted)}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:17px 1px 10px}.sectionhead strong{font-size:15px}.sectionhead small{font-size:10px;color:var(--muted)}
@@ -124,10 +124,10 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
  .sub{font-size:9px;margin-top:2px}
  .actions{display:flex;gap:4px;flex:0 0 auto;flex-wrap:nowrap}
  .actions .pill{font-size:9px;padding:6px 7px;border-radius:7px}
- .toolbar{width:100%;min-width:0;gap:4px;margin:0 0 7px;align-items:stretch}
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;min-width:0;gap:4px;margin:0 0 7px;align-items:stretch}
  .toolbar input{min-width:0;width:0;flex:1;padding:7px 7px;font-size:11px;border-radius:8px}
  .toolbar #searchButton{flex:0 0 auto;padding:6px 8px;font-size:9px;border-radius:8px}
- .toolbar select{flex:0 0 82px;width:82px;min-width:0;padding:6px 2px;font-size:9px;border-radius:8px}
+ .toolbar select{grid-column:1/-1;flex:1 1 100%;width:100%;min-width:0;padding:7px 8px;font-size:10px;border-radius:8px}
  .tabs{width:100%;gap:3px;padding:3px;margin:0 0 7px;border-radius:8px}
  .tabs button{min-width:0;flex:1;padding:6px 3px;font-size:9px;line-height:1.15}
  .sectionhead{gap:4px;margin:7px 1px 4px;align-items:center}
@@ -189,14 +189,31 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
  .weekday-table{min-width:0!important}
 }
 
+
+/* December 2026 horizontal date selection and no-tab layout */
+.toolbar{grid-template-columns:minmax(0,1fr) auto minmax(270px,.75fr)}
+.toolbar select{width:100%;min-width:0}
+.roster-table tr.holiday td{background:#f3b4ae}
+@media(max-width:700px){
+ .toolbar{grid-template-columns:minmax(0,1fr) auto;}
+ .toolbar select{grid-column:1/-1;width:100%;min-width:0;}
+ .weekend-roster colgroup col:nth-child(1){width:8%!important}
+ .weekend-roster colgroup col:nth-child(2){width:10%!important}
+ .weekend-roster colgroup col:nth-child(3){width:9%!important}
+ .weekend-roster colgroup col:nth-child(4){width:17%!important}
+ .weekend-roster colgroup col:nth-child(5){width:14%!important}
+ .weekend-roster colgroup col:nth-child(6){width:14%!important}
+ .weekend-roster colgroup col:nth-child(7){width:14%!important}
+ .weekend-roster colgroup col:nth-child(8){width:14%!important}
+}
+
 </style></head>
 <body><main class="app">
 <header>
- <div class="brand"><div class="logo"><img src="./icons/zzz-icon.svg" alt="ZZZ uyku simgesi"></div><div><h1>NÖBET ASİSTANI</h1><div class="sub" id="monthLabel">Kasım 2026</div></div></div>
+ <div class="brand"><div class="logo"><img src="./icons/zzz-icon.svg" alt="ZZZ uyku simgesi"></div><div><h1>NÖBET ASİSTANI</h1><div class="sub" id="monthLabel">Aralık 2026</div></div></div>
  <div class="actions"><button class="pill" id="installButton" type="button" hidden>Uygulamayı yükle</button><button class="pill primary" id="reset">Sıfırla</button></div>
 </header>
-<div class="toolbar"><input id="search" type="search" placeholder="Kasım nöbet listesinde isim ara…" autocomplete="off"><button class="pill primary" id="searchButton" type="button">Ara</button><select id="dateSelect" aria-label="Tarih seç"></select></div>
-<nav class="tabs"><button class="active" data-tab="daily">Günlük nöbet</button><button data-tab="weekend">Hafta sonu ek görevleri</button></nav>
+<div class="toolbar"><input id="search" type="search" placeholder="Aralık nöbet listesinde isim ara…" autocomplete="off"><button class="pill primary" id="searchButton" type="button">Ara</button><select id="dateSelect" aria-label="Tarih seç"></select></div>
 <section class="editor" id="editor">
  <h2>Liste verilerini düzenle</h2><p class="help">Seçili tarihin bilgilerini değiştir. Birden fazla isim gireceksen virgül veya / ile ayır. Kaydettiğinde değişiklikler bu cihazda saklanır.</p>
  <div class="editorgrid">
@@ -207,7 +224,8 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
   <div class="field full" id="fOR"><label for="vOR">Ameliyathane personeli</label><input id="vOR" placeholder="İsimleri virgülle ayır"></div>
   <div class="field" id="fGY2"><label for="vGY2">2. Kat GYBÜ</label><input id="vGY2" placeholder="İsimleri virgülle ayır"></div>
   <div class="field" id="fGY7"><label for="vGY7">7. Kat GYBÜ</label><input id="vGY7" placeholder="İsimleri virgülle ayır"></div>
-  <div class="field full" id="fWCall"><label for="vWCall">İcapçı uzman / mesai</label><input id="vWCall"></div>
+  <div class="field" id="fWCall"><label for="vWCall">İcapçı uzman</label><input id="vWCall"></div>
+  <div class="field" id="fWMesai"><label for="vWMesai">Mesai</label><input id="vWMesai"></div>
   <div class="field" id="fWAssist"><label for="vWAssist">Nöbetçi asistan</label><input id="vWAssist"></div>
   <div class="field" id="fWPost"><label for="vWPost">Nöbet ertesi asistan</label><input id="vWPost"></div>
   <div class="field" id="fWOR"><label for="vWOR">Ek mesai ameliyathane</label><input id="vWOR"></div>
@@ -224,15 +242,14 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
  </div>
  <div class="cards daily-duty-cards" id="dailyCards"></div>
 </section>
-<section id="weekendView" style="display:none"><div class="sectionhead"><strong>Hafta sonu / ek görevler</strong><small>EK GÖREV TABLOSU</small></div><div class="cards" id="weekendCards"></div></section>
 <section class="full-data" id="fullData">
- <div class="sectionhead"><strong>Tüm Kasım nöbet listesi</strong><small>HÜCRELERİ DÜZENLEYEBİLİRSİN <span id="tableSaved" class="save-indicator"></span></small></div>
+ <div class="sectionhead"><strong>Tüm Aralık nöbet listesi</strong><small>HÜCRELERİ DÜZENLEYEBİLİRSİN <span id="tableSaved" class="save-indicator"></span></small></div>
  <div class="table-wrap"><table class="roster-table main-roster"><colgroup><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:15%"><col style="width:19%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr>
- <th>Tarih</th><th>Gün</th><th>Ameliyathane nöbetçi uzman</th><th>Ameliyathane icapçı uzman</th><th>Ameliyathane asistan</th><th>2. Kat GYBÜ</th><th>7. Kat GYBÜ</th>
+ <th>Tarih</th><th>Gün</th><th>Nöbetçi uzman</th><th>İcapçı</th><th>Ameliyathane</th><th>2. Kat GYBÜ</th><th>7. Kat GYBÜ</th>
  </tr></thead><tbody id="rosterBody"></tbody></table></div>
- <div class="sectionhead" style="margin-top:18px"><strong>Hafta sonu / ek görevler</strong><small>EXCEL'DEKİ ALT TABLO DÜZENİ</small></div>
- <div class="table-wrap"><table class="roster-table weekend-roster"><colgroup><col style="width:9%"><col style="width:13%"><col style="width:19%"><col style="width:17%"><col style="width:17%"><col style="width:13%"><col style="width:12%"></colgroup><thead><tr>
- <th>Tarih</th><th>Nöbetçi uzman</th><th>İcapçı uzman / mesai</th><th>Nöbetçi asistan</th><th>Nöbet ertesi asistan</th><th>Ek mesai ameliyathane</th><th>Ek mesai 2. kat</th>
+ <div class="sectionhead" style="margin-top:18px"><strong>Hafta sonu ek görev çizelgesi</strong><small>ARALIK 2026</small></div>
+ <div class="table-wrap"><table class="roster-table weekend-roster"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:10%"><col style="width:18%"><col style="width:14%"><col style="width:14%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr>
+ <th>Tarih</th><th>Nöbetçi uzman</th><th>İcapçı</th><th>Mesai</th><th>Nöbetçi ast.</th><th>Nöbet ertesi ast.</th><th>Ek mesai AML</th><th>Ek mesai 2. kat</th>
  </tr></thead><tbody id="weekendRosterBody"></tbody></table></div>
  <p class="table-note">Tablolardaki hücreleri doğrudan tıklayıp değiştirebilirsin. Birden fazla isim için virgül kullan. Değişiklikler otomatik kaydedilir ve analizler hemen güncellenir.</p>
  <div id="unifiedStats" hidden></div>
@@ -241,11 +258,11 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
   <div id="datesDialogBody"></div>
  </dialog>
 </section>
-<footer>Kasım 2026 · Veriler cihazında saklanır · Çevrimdışı kullanılabilir</footer>
+<footer>Aralık 2026 · Veriler cihazında saklanır · Çevrimdışı kullanılabilir</footer>
 </main>
 <script>
-const ORIGINAL={"month": "Kasım 2026", "daily": [{"day": 1, "date": "2026-11-01", "expert": "CEM", "on_call": "", "operating_room": ["GÖKHAN", "BURAKCAN"], "gybu_2": ["ZEKİ"], "gybu_7": ["TİJEN"]}, {"day": 2, "date": "2026-11-02", "expert": "BAHADIR", "on_call": "AYŞE", "operating_room": ["ELİF", "ÇAĞLA"], "gybu_2": ["CEM"], "gybu_7": ["ERSİN"]}, {"day": 3, "date": "2026-11-03", "expert": "PINAR", "on_call": "BURAK", "operating_room": ["İHSAN", "DAMLA"], "gybu_2": ["ÖKKEŞ"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 4, "date": "2026-11-04", "expert": "YAŞAR", "on_call": "CEM", "operating_room": ["GÖKHAN", "BURAKCAN"], "gybu_2": ["DENİZ", "AYŞE"], "gybu_7": ["ERSİN"]}, {"day": 5, "date": "2026-11-05", "expert": "MERVE", "on_call": "KORAY", "operating_room": ["ANIL", "MERVE"], "gybu_2": ["CEM", "ÇAĞLA"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 6, "date": "2026-11-06", "expert": "FATİH", "on_call": "CEM", "operating_room": ["İHSAN", "DAMLA"], "gybu_2": ["MERT"], "gybu_7": ["TİJEN"]}, {"day": 7, "date": "2026-11-07", "expert": "KORAY", "on_call": "AYŞE", "operating_room": ["ELİF", "BURAKCAN"], "gybu_2": ["TURAN"], "gybu_7": ["ERSİN"]}, {"day": 8, "date": "2026-11-08", "expert": "FATİH", "on_call": "", "operating_room": ["İHSAN", "DAMLA"], "gybu_2": ["TURAN"], "gybu_7": ["TİJEN"]}, {"day": 9, "date": "2026-11-09", "expert": "MERVE", "on_call": "BURAK", "operating_room": ["GÖKHAN", "MERVE"], "gybu_2": ["MEHMET"], "gybu_7": ["ERSİN"]}, {"day": 10, "date": "2026-11-10", "expert": "YAŞAR", "on_call": "PINAR", "operating_room": ["ELİF", "BURAKCAN"], "gybu_2": ["ABDÜLKADİR"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 11, "date": "2026-11-11", "expert": "CEM", "on_call": "MERVE", "operating_room": ["CEMRE", "MERVE"], "gybu_2": ["ÖKKEŞ"], "gybu_7": ["ERSİN"]}, {"day": 12, "date": "2026-11-12", "expert": "BAHADIR", "on_call": "YAŞAR", "operating_room": ["GÖKHAN", "DAMLA"], "gybu_2": ["DENİZ"], "gybu_7": ["BATUHAN"]}, {"day": 13, "date": "2026-11-13", "expert": "PINAR", "on_call": "KORAY", "operating_room": ["ELİF", "ÇAĞLA"], "gybu_2": ["ALİ"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 14, "date": "2026-11-14", "expert": "FATİH", "on_call": "CEM", "operating_room": ["CEMRE", "DAMLA"], "gybu_2": ["ERSİN"], "gybu_7": ["ÇİÇEK"]}, {"day": 15, "date": "2026-11-15", "expert": "BURAK", "on_call": "", "operating_room": ["ELİF", "ÇAĞLA"], "gybu_2": ["TURAN"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 16, "date": "2026-11-16", "expert": "MERVE", "on_call": "FATİH", "operating_room": ["İHSAN", "MERVE"], "gybu_2": ["ÖKKEŞ"], "gybu_7": ["ERSİN"]}, {"day": 17, "date": "2026-11-17", "expert": "BAHADIR", "on_call": "PINAR", "operating_room": ["CEMRE", "DAMLA"], "gybu_2": ["DENİZ", "AYŞE"], "gybu_7": ["TİJEN", "HALİL"]}, {"day": 18, "date": "2026-11-18", "expert": "CEM", "on_call": "BURAK", "operating_room": ["ANIL", "ÇAĞLA"], "gybu_2": ["ELİF"], "gybu_7": ["ERSİN"]}, {"day": 19, "date": "2026-11-19", "expert": "PINAR", "on_call": "YAŞAR", "operating_room": ["CEMRE", "BURAKCAN", "DAMLA"], "gybu_2": ["CEM", "AYŞE"], "gybu_7": ["ÇİÇEK"]}, {"day": 20, "date": "2026-11-20", "expert": "BAHADIR", "on_call": "FATİH", "operating_room": ["GÖKHAN", "MERVE"], "gybu_2": ["TURAN"], "gybu_7": ["TİJEN"]}, {"day": 21, "date": "2026-11-21", "expert": "BURAK", "on_call": "MERVE", "operating_room": ["ANIL", "ÇAĞLA"], "gybu_2": ["TURAN"], "gybu_7": ["BATUHAN", "HALİL"]}, {"day": 22, "date": "2026-11-22", "expert": "MERVE", "on_call": "", "operating_room": ["CEMRE", "MERVE"], "gybu_2": ["DENİZ", "AYŞE"], "gybu_7": ["ERSİN"]}, {"day": 23, "date": "2026-11-23", "expert": "KORAY", "on_call": "CEM", "operating_room": ["İHSAN", "DAMLA"], "gybu_2": ["ZEKİ"], "gybu_7": ["ERSİN"]}, {"day": 24, "date": "2026-11-24", "expert": "FATİH", "on_call": "PINAR", "operating_room": ["GÖKHAN", "BURAKCAN"], "gybu_2": ["ERSİN"], "gybu_7": ["ÇİÇEK"]}, {"day": 25, "date": "2026-11-25", "expert": "YAŞAR", "on_call": "AYŞE", "operating_room": ["İHSAN", "MERVE"], "gybu_2": ["ELİF"], "gybu_7": ["BATUHAN", "HALİL"]}, {"day": 26, "date": "2026-11-26", "expert": "BURAK", "on_call": "KORAY", "operating_room": ["CEMRE", "ÇAĞLA"], "gybu_2": ["DENİZ", "GÖKHAN"], "gybu_7": ["ERSİN"]}, {"day": 27, "date": "2026-11-27", "expert": "CEM", "on_call": "FATİH", "operating_room": ["ANIL", "BURAKCAN"], "gybu_2": ["ERSİN"], "gybu_7": ["ÇİÇEK"]}, {"day": 28, "date": "2026-11-28", "expert": "PINAR", "on_call": "YAŞAR", "operating_room": ["İHSAN", "MERVE"], "gybu_2": ["ZEKİ"], "gybu_7": ["ERSİN"]}, {"day": 29, "date": "2026-11-29", "expert": "KORAY", "on_call": "", "operating_room": ["ANIL", "BURAKCAN"], "gybu_2": ["ERSİN"], "gybu_7": ["ÇİÇEK"]}, {"day": 30, "date": "2026-11-30", "expert": "BURAK", "on_call": "MERVE", "operating_room": ["CEMRE", "ÇAĞLA"], "gybu_2": ["CEM", "AYŞE"], "gybu_7": ["İHSAN"]}], "weekend": [{"date": "2026-11-07", "expert": "KORAY", "on_call_expert_mesai": "ELVAN H. - YAHYA H.", "on_call_assistants": ["ELİF", "BURAKCAN"], "post_call_assistants": ["İHSAN", "DAMLA"], "extra_or": ["HİLAL"], "extra_2f": ["AYŞE"]}, {"date": "2026-11-14", "expert": "FATİH", "on_call_expert_mesai": "HÜSEYİN H. - TÜMAY H.", "on_call_assistants": ["CEMRE", "DAMLA"], "post_call_assistants": ["ELİF", "ÇAĞLA"], "extra_or": ["HİLAL"], "extra_2f": ["İPEK"]}, {"date": "2026-11-21", "expert": "BURAK", "on_call_expert_mesai": "YUNUS H. - BAHADIR. H", "on_call_assistants": ["ANIL", "ÇAĞLA"], "post_call_assistants": ["GÖKHAN", "MERVE"], "extra_or": ["İPEK"], "extra_2f": ["AYŞE"]}, {"date": "2026-11-28", "expert": "PINAR", "on_call_expert_mesai": "PELİN H.", "on_call_assistants": ["İHSAN", "MERVE"], "post_call_assistants": ["ANIL", "BURAKCAN"], "extra_or": ["HALİL"], "extra_2f": ["ÇAĞLA"]}]};
-const KEY="nobet-asistani-kasim-2026-v2";
+const ORIGINAL={"month":"Aralık 2026","daily":[{"day":1,"date":"2026-12-01","expert":"FATİH","on_call":"PINAR","operating_room":["ELİF","MERVE"],"gybu_2":["ÖKKEŞ"],"gybu_7":["ERSİN"]},{"day":2,"date":"2026-12-02","expert":"BURAK","on_call":"CEM","operating_room":["GÖKHAN","ÇAĞLA"],"gybu_2":["ZEKİ"],"gybu_7":["BATUHAN","HALİL"]},{"day":3,"date":"2026-12-03","expert":"MERVE","on_call":"KORAY","operating_room":["CEMRE","DAMLA"],"gybu_2":["DENİZ","AYŞE"],"gybu_7":["ÇİÇEK"]},{"day":4,"date":"2026-12-04","expert":"PINAR","on_call":"YAŞAR","operating_room":["ANIL","BURAK"],"gybu_2":["ELİF"],"gybu_7":["ERSİN"]},{"day":5,"date":"2026-12-05","expert":"KORAY","on_call":"AYŞE","operating_room":["İHSAN","MERVE"],"gybu_2":["AYŞE"],"gybu_7":["BATUHAN","HALİL"]},{"day":6,"date":"2026-12-06","expert":"CEM","on_call":"","operating_room":["ANIL","BURAK"],"gybu_2":["ABDÜLKADİR"],"gybu_7":["ERSİN"]},{"day":7,"date":"2026-12-07","expert":"PINAR","on_call":"BURAK","operating_room":["CEMRE","ÇAĞLA"],"gybu_2":["CEM"],"gybu_7":["BATUHAN","HALİL"]},{"day":8,"date":"2026-12-08","expert":"MERVE","on_call":"FATİH","operating_room":["GÖKHAN","MERVE"],"gybu_2":["DENİZ","AYŞE"],"gybu_7":["TİJEN"]},{"day":9,"date":"2026-12-09","expert":"YAŞAR","on_call":"AYŞE","operating_room":["ELİF","ÇAĞLA"],"gybu_2":["ÖKKEŞ"],"gybu_7":["ERSİN"]},{"day":10,"date":"2026-12-10","expert":"BURAK","on_call":"KORAY","operating_room":["İHSAN","DAMLA"],"gybu_2":["CEM","AYŞE"],"gybu_7":["TİJEN","HALİL"]},{"day":11,"date":"2026-12-11","expert":"CEM","on_call":"MERVE","operating_room":["GÖKHAN","MERVE"],"gybu_2":["MERT"],"gybu_7":["ÇİÇEK"]},{"day":12,"date":"2026-12-12","expert":"FATİH","on_call":"YAŞAR","operating_room":["CEMRE","BURAK"],"gybu_2":["GİZEM"],"gybu_7":["TİJEN"]},{"day":13,"date":"2026-12-13","expert":"KORAY","on_call":"","operating_room":["GÖKHAN","MERVE"],"gybu_2":["DENİZ","DAMLA"],"gybu_7":["ÇİÇEK"]},{"day":14,"date":"2026-12-14","expert":"YAŞAR","on_call":"BURAK","operating_room":["İHSAN","ÇAĞLA"],"gybu_2":["ÖKKEŞ"],"gybu_7":["BATUHAN","HALİL"]},{"day":15,"date":"2026-12-15","expert":"MERVE","on_call":"CEM","operating_room":["CEMRE","BURAK"],"gybu_2":["ELİF"],"gybu_7":["TİJEN"]},{"day":16,"date":"2026-12-16","expert":"BAHADIR","on_call":"AYŞE","operating_room":["GÖKHAN","MERVE"],"gybu_2":["ABDÜLKADİR"],"gybu_7":["ÇİÇEK"]},{"day":17,"date":"2026-12-17","expert":"CEM","on_call":"KORAY","operating_room":["ANIL","BURAK"],"gybu_2":["DENİZ"],"gybu_7":["ERSİN"]},{"day":18,"date":"2026-12-18","expert":"FATİH","on_call":"PINAR","operating_room":["ELİF","DAMLA"],"gybu_2":["ALİ"],"gybu_7":["TİJEN","HALİL"]},{"day":19,"date":"2026-12-19","expert":"BAHADIR","on_call":"MERVE","operating_room":["GÖKHAN","ÇAĞLA"],"gybu_2":["GİZEM"],"gybu_7":["ÇİÇEK"]},{"day":20,"date":"2026-12-20","expert":"FATİH","on_call":"","operating_room":["ELİF","DAMLA"],"gybu_2":["CEM","AYŞE"],"gybu_7":["TİJEN"]},{"day":21,"date":"2026-12-21","expert":"BURAK","on_call":"YAŞAR","operating_room":["İHSAN","BURAK"],"gybu_2":["ELİF"],"gybu_7":["BATUHAN"]},{"day":22,"date":"2026-12-22","expert":"CEM","on_call":"KORAY","operating_room":["ANIL","DAMLA"],"gybu_2":["ABDÜLKADİR"],"gybu_7":["TİJEN"]},{"day":23,"date":"2026-12-23","expert":"YAŞAR","on_call":"PINAR","operating_room":["İHSAN","ÇAĞLA"],"gybu_2":["ZEKİ"],"gybu_7":["ERSİN"]},{"day":24,"date":"2026-12-24","expert":"BAHADIR","on_call":"MERVE","operating_room":["ELİF","BURAK"],"gybu_2":["CEM","AYŞE"],"gybu_7":["BATUHAN","HALİL"]},{"day":25,"date":"2026-12-25","expert":"KORAY","on_call":"FATİH","operating_room":["CEMRE","ÇAĞLA"],"gybu_2":["MEHMET"],"gybu_7":["ERSİN"]},{"day":26,"date":"2026-12-26","expert":"PINAR","on_call":"CEM","operating_room":["İHSAN","DAMLA"],"gybu_2":["GİZEM"],"gybu_7":["ERSİN"]},{"day":27,"date":"2026-12-27","expert":"MERVE","on_call":"","operating_room":["CEMRE","ÇAĞLA"],"gybu_2":["ELİF"],"gybu_7":["TİJEN","HALİL"]},{"day":28,"date":"2026-12-28","expert":"BURAK","on_call":"YAŞAR","operating_room":["GÖKHAN","MERVE"],"gybu_2":["CEM"],"gybu_7":["ERSİN"]},{"day":29,"date":"2026-12-29","expert":"KORAY","on_call":"FATİH","operating_room":["ELİF","BURAK"],"gybu_2":["ZEKİ"],"gybu_7":["TİJEN"]},{"day":30,"date":"2026-12-30","expert":"BAHADIR","on_call":"CEM","operating_room":["ANIL","DAMLA"],"gybu_2":["DENİZ"],"gybu_7":["ERSİN"]},{"day":31,"date":"2026-12-31","expert":"PINAR","on_call":"","operating_room":["İHSAN","MERVE"],"gybu_2":["ABDÜLKADİR"],"gybu_7":["TİJEN"]},{"day":1,"date":"2027-01-01","expert":"","on_call":"","operating_room":["GÖKHAN","DAMLA"],"gybu_2":[],"gybu_7":["TİJEN"],"holiday":true}],"weekend":[{"date":"2026-12-05","expert":"KORAY","on_call_expert":"AYŞE","mesai":"HÜSEYİN H. - TÜMAY H.","on_call_assistants":["İHSAN","MERVE"],"post_call_assistants":["ANIL","BURAK"],"extra_or":["İPEK"],"extra_2f":["AYŞE"]},{"date":"2026-12-12","expert":"FATİH","on_call_expert":"YAŞAR","mesai":"PELİN H.","on_call_assistants":["CEMRE","BURAK"],"post_call_assistants":["GÖKHAN","MERVE"],"extra_or":["ANIL"],"extra_2f":["İPEK"]},{"date":"2026-12-19","expert":"BAHADIR H.","on_call_expert":"MERVE","mesai":"YAHYA H. - BURAK Ö.","on_call_assistants":["GÖKHAN","ÇAĞLA"],"post_call_assistants":["ELİF","DAMLA"],"extra_or":["HİLAL"],"extra_2f":["AYŞE"]},{"date":"2026-12-26","expert":"PINAR","on_call_expert":"CEM","mesai":"ELVAN H. - YUNUS H.","on_call_assistants":["İHSAN","DAMLA"],"post_call_assistants":["CEMRE","ÇAĞLA"],"extra_or":["GÖKHAN"],"extra_2f":["HİLAL"]}]};
+const KEY="nobet-asistani-aralik-2026-v1";
 let data=load();
 function load(){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):JSON.parse(JSON.stringify(ORIGINAL))}catch(e){return JSON.parse(JSON.stringify(ORIGINAL))}}
 const $=id=>document.getElementById(id);
@@ -273,10 +290,10 @@ function renderWeekend(){
  const q=$("search").value.trim().toLocaleUpperCase("tr-TR");
  const list=data.weekend.filter(d=>!q||JSON.stringify(d).toLocaleUpperCase("tr-TR").includes(q));
  $("weekendCards").innerHTML=list.length?list.map(d=>card(fmt(d.date),"Hafta sonu",[
- ["Nöbetçi uzman",d.expert],["İcapçı uzman / mesai",d.on_call_expert_mesai],["Nöbetçi asistan",d.on_call_assistants],["Nöbet ertesi asistan",d.post_call_assistants],["Ek mesai ameliyathane",d.extra_or],["Ek mesai 2. kat",d.extra_2f]
+ ["Nöbetçi uzman",d.expert],["İcapçı",d.on_call_expert],["Mesai",d.mesai],["Nöbetçi asistan",d.on_call_assistants],["Nöbet ertesi asistan",d.post_call_assistants],["Ek mesai ameliyathane",d.extra_or],["Ek mesai 2. kat",d.extra_2f]
  ])).join(""):'<div class="empty">Aramana uygun ek görev bulunamadı.</div>';
 }
-data.daily.forEach(d=>{const o=document.createElement("option");o.value=d.date;o.textContent=fmt(d.date);$("dateSelect").append(o)});
+data.daily.forEach(d=>{const o=document.createElement("option");o.value=d.date;o.textContent=new Date(d.date+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"short",day:"numeric",month:"long",year:"numeric"});$("dateSelect").append(o)});
 data.daily.forEach(d=>{const o=document.createElement("option");o.value=d.date;o.textContent=fmt(d.date);$("editDate").append(o)});
 function localISODate(date=new Date()){
  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
@@ -296,7 +313,7 @@ function scheduleMidnightRefresh(){
   scheduleMidnightRefresh();
  },Math.max(1000,next-now));
 }
-$("dateSelect").value="2026-11-05";$("editDate").value="2026-11-05";
+$("dateSelect").value="2026-12-01";$("editDate").value="2026-12-01";
 selectTodayIfAvailable();
 scheduleMidnightRefresh();
 document.addEventListener("visibilitychange",()=>{
@@ -305,7 +322,7 @@ document.addEventListener("visibilitychange",()=>{
 function updateEditorFields(){
  const mode=$("editMode").value,isD=mode==="daily";
  ["fExpert","fOncall","fOR","fGY2","fGY7"].forEach(id=>$(id).style.display=isD?"flex":"none");
- ["fWCall","fWAssist","fWPost","fWOR","fW2F"].forEach(id=>$(id).style.display=isD?"none":"flex");
+ ["fWCall","fWMesai","fWAssist","fWPost","fWOR","fW2F"].forEach(id=>$(id).style.display=isD?"none":"flex");
 }
 function fillEditor(){
  const date=$("editDate").value,mode=$("editMode").value;updateEditorFields();
@@ -314,7 +331,7 @@ function fillEditor(){
   $("vExpert").value=d.expert||"";$("vOncall").value=d.on_call||"";$("vOR").value=d.operating_room.join(", ");$("vGY2").value=d.gybu_2.join(", ");$("vGY7").value=d.gybu_7.join(", ");
  }else{
   const d=data.weekend.find(x=>x.date===date)||{};
-  $("vExpert").value=d.expert||"";$("vWCall").value=d.on_call_expert_mesai||"";$("vWAssist").value=(d.on_call_assistants||[]).join(", ");$("vWPost").value=(d.post_call_assistants||[]).join(", ");$("vWOR").value=(d.extra_or||[]).join(", ");$("vW2F").value=(d.extra_2f||[]).join(", ");
+  $("vExpert").value=d.expert||"";$("vWCall").value=d.on_call_expert||"";$("vWMesai").value=d.mesai||"";$("vWAssist").value=(d.on_call_assistants||[]).join(", ");$("vWPost").value=(d.post_call_assistants||[]).join(", ");$("vWOR").value=(d.extra_or||[]).join(", ");$("vW2F").value=(d.extra_2f||[]).join(", ");
  }
 }
 
@@ -328,14 +345,13 @@ $("saveEdit").addEventListener("click",()=>{
   if($("dateSelect").value===date)renderDaily();
  }else{
   let d=data.weekend.find(x=>x.date===date);
-  if(!d){d={date,expert:"",on_call_expert_mesai:"",on_call_assistants:[],post_call_assistants:[],extra_or:[],extra_2f:[]};data.weekend.push(d);data.weekend.sort((a,b)=>a.date.localeCompare(b.date))}
-  d.expert=$("vExpert").value.trim();d.on_call_expert_mesai=$("vWCall").value.trim();d.on_call_assistants=split($("vWAssist").value);d.post_call_assistants=split($("vWPost").value);d.extra_or=split($("vWOR").value);d.extra_2f=split($("vW2F").value);
-  renderWeekend();
+  if(!d){d={date,expert:"",on_call_expert:"",mesai:"",on_call_assistants:[],post_call_assistants:[],extra_or:[],extra_2f:[]};data.weekend.push(d);data.weekend.sort((a,b)=>a.date.localeCompare(b.date))}
+  d.expert=$("vExpert").value.trim();d.on_call_expert=$("vWCall").value.trim();d.mesai=$("vWMesai").value.trim();d.on_call_assistants=split($("vWAssist").value);d.post_call_assistants=split($("vWPost").value);d.extra_or=split($("vWOR").value);d.extra_2f=split($("vW2F").value);
  }
  try{localStorage.setItem(KEY,JSON.stringify(data));$("saveStatus").textContent="Kaydedildi";setTimeout(()=>$("saveStatus").textContent="",2200)}catch(e){$("saveStatus").textContent="Kaydedilemedi: tarayıcı depolaması kapalı"}
  renderRosterTable();renderDutyStats();
 });
-$("reset").addEventListener("click",()=>{if(confirm("Yaptığın tüm değişiklikler silinip orijinal Kasım 2026 listesi yüklensin mi?")){data=JSON.parse(JSON.stringify(ORIGINAL));localStorage.removeItem(KEY);renderDaily();renderWeekend();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();$("saveStatus").textContent="Orijinal liste yüklendi"}});
+$("reset").addEventListener("click",()=>{if(confirm("Yaptığın tüm değişiklikler silinip orijinal Aralık 2026 listesi yüklensin mi?")){data=JSON.parse(JSON.stringify(ORIGINAL));localStorage.removeItem(KEY);renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();$("saveStatus").textContent="Orijinal liste yüklendi"}});
 function normalizeName(s){return String(s||"").toLocaleUpperCase("tr-TR").trim()}
 function weekdayDutySummary(query){
  const q=normalizeName(query);
@@ -359,7 +375,8 @@ function weekdayDutySummary(query){
  // Weekend table: count assigned duty and extra work; exclude post-call assistants.
  data.weekend.forEach(w=>{
   addDuty(w.date,w.expert);
-  addIcap(w.date,w.on_call_expert_mesai);
+  addIcap(w.date,w.on_call_expert);
+  addDuty(w.date,w.mesai);
   addDuty(w.date,w.on_call_assistants||[]);
   addDuty(w.date,w.extra_or||[]);
   addDuty(w.date,w.extra_2f||[]);
@@ -375,7 +392,7 @@ function weekdayDutySummary(query){
  };
  const dutyCounts=counts(dutyDays), icapCounts=counts(icapDays);
  const hasIcap=icapDays.size>0 || data.daily.some(d=>d.on_call&&matches(d.on_call)) ||
-   data.weekend.some(w=>w.on_call_expert_mesai&&matches(w.on_call_expert_mesai));
+   data.weekend.some(w=>w.on_call_expert&&matches(w.on_call_expert));
  // A weekend block is a complete Saturday-Sunday pair present in this month's roster.
  const rosterDates=new Set(data.daily.map(d=>d.date));
  const saturdays=data.daily.filter(d=>new Date(d.date+"T12:00:00").getDay()===6);
@@ -403,8 +420,8 @@ function monthlyNameSearch(query){
  if(!q){
   $("monthlyResults").classList.remove("show");
   $("dailyView").style.display="block";
-  $("weekendView").style.display=document.querySelector('[data-tab].active')?.dataset.tab==="weekend"?"block":"none";
-  document.querySelector(".tabs").style.display="flex";
+  if($("weekendView")) $("weekendView").style.display="none";
+  document.querySelector(".tabs")?.style && (document.querySelector(".tabs").style.display="flex");
   $("dateSelect").style.display="";
   renderRosterTable();renderWeekendRosterTable();
   return;
@@ -424,28 +441,27 @@ function monthlyNameSearch(query){
  });
  data.weekend.forEach(d=>{
   add("Hafta sonu nöbetçi uzman",d.date,d.expert);
-  add("İcapçı uzman / mesai",d.date,d.on_call_expert_mesai);
+  add("İcapçı",d.date,d.on_call_expert);
+  add("Mesai",d.date,d.mesai);
   add("Nöbetçi asistan",d.date,d.on_call_assistants);
   add("Nöbet ertesi asistan",d.date,d.post_call_assistants,true);
   add("Ek mesai ameliyathane",d.date,d.extra_or);
   add("Ek mesai 2. kat",d.date,d.extra_2f);
  });
  hits.sort((a,b)=>a.date.localeCompare(b.date)||a.category.localeCompare(b.category,"tr"));
- $("dailyView").style.display="none";$("weekendView").style.display="none";
- document.querySelector(".tabs").style.display="none";$("dateSelect").style.display="none";
+ $("dailyView").style.display="none";if($("weekendView")) $("weekendView").style.display="none";
+ document.querySelector(".tabs")?.style && (document.querySelector(".tabs").style.display="none");$("dateSelect").style.display="none";
  $("monthlyResults").classList.add("show");
  renderRosterTable();renderWeekendRosterTable();
  const weekdaySummary=weekdayDutySummary(query);
  $("monthlyResults").innerHTML=hits.length
-  ? `<div class="sectionhead"><strong>${esc(query)} · Kasım 2026</strong><small>${hits.length} GÖREV KAYDI</small></div>${weekdaySummary}<p class="result-intro">Aşağıda aradığın ismin bulunduğu görev alanları ve tarihler listeleniyor.</p><div class="table-wrap"><table class="stats-table"><thead><tr><th style="width:22%">Tarih</th><th style="width:24%">Gün</th><th>Görev yeri</th><th>İsim</th></tr></thead><tbody>${hits.map(h=>`<tr><td>${new Date(h.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</td><td>${dateDay(h.date)}</td><td>${esc(h.category)}</td><td><strong>${esc(h.name)}</strong></td></tr>`).join("")}</tbody></table></div>`
-  : `<div class="sectionhead"><strong>${esc(query)} · Kasım 2026</strong></div>${weekdaySummary}<div class="empty">Bu isim Kasım ayı nöbet listesinde bulunamadı.</div>`;
+  ? `<div class="sectionhead"><strong>${esc(query)} · Aralık 2026</strong><small>${hits.length} GÖREV KAYDI</small></div>${weekdaySummary}<p class="result-intro">Aşağıda aradığın ismin bulunduğu görev alanları ve tarihler listeleniyor.</p><div class="table-wrap"><table class="stats-table"><thead><tr><th style="width:22%">Tarih</th><th style="width:24%">Gün</th><th>Görev yeri</th><th>İsim</th></tr></thead><tbody>${hits.map(h=>`<tr><td>${new Date(h.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</td><td>${dateDay(h.date)}</td><td>${esc(h.category)}</td><td><strong>${esc(h.name)}</strong></td></tr>`).join("")}</tbody></table></div>`
+  : `<div class="sectionhead"><strong>${esc(query)} · Aralık 2026</strong></div>${weekdaySummary}<div class="empty">Bu isim Aralık ayı nöbet listesinde bulunamadı.</div>`;
 }
 $("dateSelect").addEventListener("change",renderDaily);
 $("searchButton").addEventListener("click",()=>monthlyNameSearch($("search").value.trim()));
 $("search").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();monthlyNameSearch($("search").value.trim())}});
 $("search").addEventListener("input",()=>{if(!$("search").value.trim())monthlyNameSearch("")});
-
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("dailyView").style.display=b.dataset.tab==="daily"?"block":"none";$("weekendView").style.display=b.dataset.tab==="weekend"?"block":"none"}));
 
 const DAY_NAMES=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 function dateDay(date){return DAY_NAMES[new Date(date+"T12:00:00").getDay()]}
@@ -464,7 +480,7 @@ function attachRosterInputHandlers(bodyId){
        const d=data.daily.find(x=>x.date===date);if(!d)return;d[field]=value;
      }else{
        let w=getWeekend(date);
-       if(!w){w={date,expert:"",on_call_expert_mesai:"",on_call_assistants:[],post_call_assistants:[],extra_or:[],extra_2f:[]};data.weekend.push(w);data.weekend.sort((a,b)=>a.date.localeCompare(b.date))}
+       if(!w){w={date,expert:"",on_call_expert:"",mesai:"",on_call_assistants:[],post_call_assistants:[],extra_or:[],extra_2f:[]};data.weekend.push(w);data.weekend.sort((a,b)=>a.date.localeCompare(b.date))}
        w[field]=value;
      }
      persistData();renderDutyStats();
@@ -484,7 +500,7 @@ function renderRosterTable(){
   return values.some(v=>normalizeName(v).includes(q));
  }).map(d=>{
   const dayIndex=new Date(d.date+"T12:00:00").getDay();
-  const dayClass=dayIndex===6?"saturday":dayIndex===0?"sunday":"";
+  const dayClass=d.holiday?"holiday":dayIndex===6?"saturday":dayIndex===0?"sunday":"";
   return `<tr class="${dayClass}">
    <td class="datecell">${new Date(d.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</td>
    <td class="daycell"><span class="day-full">${dateDay(d.date)}</span><span class="day-short">${dateDayShort(d.date)}</span></td><td>${tableInput(d.date,"expert",d.expert)}</td><td>${tableInput(d.date,"on_call",d.on_call)}</td>
@@ -497,13 +513,14 @@ function renderWeekendRosterTable(){
  const q=normalizeName($("search").value);
  $("weekendRosterBody").innerHTML=data.weekend.filter(w=>{
   if(!q)return true;
-  const values=[w.expert,w.on_call_expert_mesai,...(w.on_call_assistants||[]),...(w.post_call_assistants||[]),...(w.extra_or||[]),...(w.extra_2f||[])];
+  const values=[w.expert,w.on_call_expert,w.mesai,...(w.on_call_assistants||[]),...(w.post_call_assistants||[]),...(w.extra_or||[]),...(w.extra_2f||[])];
   return values.some(v=>normalizeName(v).includes(q));
  }).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(w=>`
   <tr>
    <td class="datecell">${new Date(w.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</td>
    <td>${tableInput(w.date,"expert",w.expert||"")}</td>
-   <td>${tableInput(w.date,"on_call_expert_mesai",w.on_call_expert_mesai||"")}</td>
+   <td>${tableInput(w.date,"on_call_expert",w.on_call_expert||"")}</td>
+   <td>${tableInput(w.date,"mesai",w.mesai||"")}</td>
    <td>${tableInput(w.date,"on_call_assistants",w.on_call_assistants||[],true)}</td>
    <td>${tableInput(w.date,"post_call_assistants",w.post_call_assistants||[],true)}</td>
    <td>${tableInput(w.date,"extra_or",w.extra_or||[],true)}</td>
@@ -554,7 +571,8 @@ function renderDutyStats(){
  });
  data.weekend.forEach(w=>{
   addPerson(people,w.expert,"Uzman",w.date,null,"expert");
-  split(String(w.on_call_expert_mesai||"").replace(/\s+-\s+/g,",")).forEach(n=>addPerson(people,n,"Dış nöbetçi",w.date,null,"oncall"));
+  if(w.on_call_expert)addPerson(people,w.on_call_expert,"Dış nöbetçi",w.date,null,"oncall");
+  if(w.mesai)split(String(w.mesai)).forEach(n=>addPerson(people,n,"Dış nöbetçi",w.date,null,"extra"));
   (w.on_call_assistants||[]).forEach(n=>addPerson(people,n,"Asistan",w.date,null,"weekend"));
   (w.post_call_assistants||[]).forEach(n=>addPerson(people,n,"Asistan",w.date,null,"weekend"));
   (w.extra_or||[]).forEach(n=>addPerson(people,n,"Asistan",w.date,null,"extra"));
@@ -697,7 +715,7 @@ function renderDutyStats(){
 $("closeDatesDialog")?.addEventListener("click",()=>$("datesDialog").close());
 function persistData(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn("Veri kaydedilemedi",e)}}
 
-renderDaily();renderWeekend();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();
+renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();
 </script>
 <script>
 (() => {
