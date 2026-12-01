@@ -416,7 +416,7 @@ function weekdayDutySummary(query){
  </div>`;
 }
 function monthlyNameSearch(query){
- const q=normalizeName(query), hits=[];
+ const q=normalizeName(query), hits=[], extraHits=[];
  if(!q){
   $("monthlyResults").classList.remove("show");
   $("dailyView").style.display="block";
@@ -426,37 +426,42 @@ function monthlyNameSearch(query){
   renderRosterTable();renderWeekendRosterTable();
   return;
  }
- const add=(category,date,value,excludeFromSummary=false)=>{
+ const add=(target,category,date,value)=>{
   const vals=Array.isArray(value)?value:[value];
   vals.forEach(name=>{
-   if(name && normalizeName(name).includes(q)) hits.push({date,category,name,excludeFromSummary});
+   if(name && normalizeName(name).includes(q)) target.push({date,category,name});
   });
  };
+ // Search details: only the main daily roster is included here.
  data.daily.forEach(d=>{
-  add("Ameliyathane nöbetçi uzman",d.date,d.expert);
-  add("Ameliyathane nöbetçi icapçı uzman",d.date,d.on_call);
-  add("Ameliyathane asistan",d.date,d.operating_room);
-  add("2. Kat Genel Yoğun Bakım",d.date,d.gybu_2);
-  add("7. Kat Genel Yoğun Bakım",d.date,d.gybu_7);
+  add(hits,"Ameliyathane nöbetçi uzman",d.date,d.expert);
+  add(hits,"Ameliyathane nöbetçi icapçı uzman",d.date,d.on_call);
+  add(hits,"Ameliyathane asistan",d.date,d.operating_room);
+  add(hits,"2. Kat Genel Yoğun Bakım",d.date,d.gybu_2);
+  add(hits,"7. Kat Genel Yoğun Bakım",d.date,d.gybu_7);
  });
+ // Weekend roster duty/personnel rows are not duplicated in search results.
+ // Only the two explicitly named extra-duty columns are shown in a separate section at the bottom.
  data.weekend.forEach(d=>{
-  add("Hafta sonu nöbetçi uzman",d.date,d.expert);
-  add("İcapçı",d.date,d.on_call_expert);
-  add("Mesai",d.date,d.mesai);
-  add("Nöbetçi asistan",d.date,d.on_call_assistants);
-  add("Nöbet ertesi asistan",d.date,d.post_call_assistants,true);
-  add("Ek mesai ameliyathane",d.date,d.extra_or);
-  add("Ek mesai 2. kat",d.date,d.extra_2f);
+  add(extraHits,"Ek mesai ameliyathane",d.date,d.extra_or);
+  add(extraHits,"Ek mesai 2. kat",d.date,d.extra_2f);
  });
- hits.sort((a,b)=>a.date.localeCompare(b.date)||a.category.localeCompare(b.category,"tr"));
+ const sortHits=(a,b)=>a.date.localeCompare(b.date)||a.category.localeCompare(b.category,"tr");
+ hits.sort(sortHits);extraHits.sort(sortHits);
  $("dailyView").style.display="none";if($("weekendView")) $("weekendView").style.display="none";
  document.querySelector(".tabs")?.style && (document.querySelector(".tabs").style.display="none");$("dateSelect").style.display="none";
  $("monthlyResults").classList.add("show");
  renderRosterTable();renderWeekendRosterTable();
  const weekdaySummary=weekdayDutySummary(query);
- $("monthlyResults").innerHTML=hits.length
-  ? `<div class="sectionhead"><strong>${esc(query)} · Aralık 2026</strong><small>${hits.length} GÖREV KAYDI</small></div>${weekdaySummary}<p class="result-intro">Aşağıda aradığın ismin bulunduğu görev alanları ve tarihler listeleniyor.</p><div class="table-wrap"><table class="stats-table"><thead><tr><th style="width:22%">Tarih</th><th style="width:24%">Gün</th><th>Görev yeri</th><th>İsim</th></tr></thead><tbody>${hits.map(h=>`<tr><td>${new Date(h.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</td><td>${dateDay(h.date)}</td><td>${esc(h.category)}</td><td><strong>${esc(h.name)}</strong></td></tr>`).join("")}</tbody></table></div>`
-  : `<div class="sectionhead"><strong>${esc(query)} · Aralık 2026</strong></div>${weekdaySummary}<div class="empty">Bu isim Aralık ayı nöbet listesinde bulunamadı.</div>`;
+ const renderTable=rows=>`<div class="table-wrap"><table class="stats-table"><thead><tr><th style="width:22%">Tarih</th><th style="width:24%">Gün</th><th>Görev yeri</th><th>İsim</th></tr></thead><tbody>${rows.map(h=>`<tr><td>${new Date(h.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</td><td>${dateDay(h.date)}</td><td>${esc(h.category)}</td><td><strong>${esc(h.name)}</strong></td></tr>`).join("")}</tbody></table></div>`;
+ const mainSection=hits.length
+  ? `<div class="sectionhead"><strong>Ana nöbet listesi</strong><small>${hits.length} KAYIT</small></div>${renderTable(hits)}`
+  : `<div class="sectionhead"><strong>Ana nöbet listesi</strong></div><div class="empty">Bu isim ana günlük nöbet listesinde bulunamadı.</div>`;
+ const extraSection=extraHits.length
+  ? `<div class="sectionhead" style="margin-top:18px"><strong>Ek mesai kayıtları</strong><small>${extraHits.length} KAYIT</small></div><p class="result-intro">Yalnızca hafta sonu çizelgesindeki “Ek mesai ameliyathane” ve “Ek mesai 2. kat” sütunları burada gösterilir.</p>${renderTable(extraHits)}`
+  : "";
+ $("monthlyResults").innerHTML=
+  `<div class="sectionhead"><strong>${esc(query)} · Aralık 2026</strong><small>${hits.length+extraHits.length} GÖSTERİLEN KAYIT</small></div>${weekdaySummary}<p class="result-intro">Ana nöbet kayıtları önce, hafta sonu çizelgesindeki ek mesai kayıtları ayrı bir kategori olarak en altta listelenir.</p>${mainSection}${extraSection}`;
 }
 $("dateSelect").addEventListener("change",renderDaily);
 $("searchButton").addEventListener("click",()=>monthlyNameSearch($("search").value.trim()));
