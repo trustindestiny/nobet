@@ -411,7 +411,7 @@ function weekdayDutySummary(query){
   <p class="weekday-note">Boş hafta sonu: Cumartesi ve pazarın ikisinde de nöbet/görev bulunmayan tam hafta sonu bloklarının sayısıdır. Nöbet sayımına ameliyathane, 2. Kat GYBÜ, 7. Kat GYBÜ, nöbetçi asistan ve ek mesai kayıtları dahil edilir. Nöbet ertesi asistan kayıtları sayılmaz. İcap ayrı satırda gösterilir.</p>
  </div>`;
 }
-function monthlyNameSearch(query){
+function monthlyNameSearch(query, refreshRoster=true){
  const q=normalizeName(query), hits=[], extraHits=[];
  if(!q){
   $("monthlyResults").classList.remove("show");
@@ -419,7 +419,7 @@ function monthlyNameSearch(query){
   if($("weekendView")) $("weekendView").style.display="none";
   document.querySelector(".tabs")?.style && (document.querySelector(".tabs").style.display="flex");
   $("dateSelect").style.display="";
-  renderRosterTable();renderWeekendRosterTable();
+  if(refreshRoster){renderRosterTable();renderWeekendRosterTable();}
   return;
  }
  const add=(target,category,date,value)=>{
@@ -447,7 +447,7 @@ function monthlyNameSearch(query){
  $("dailyView").style.display="none";if($("weekendView")) $("weekendView").style.display="none";
  document.querySelector(".tabs")?.style && (document.querySelector(".tabs").style.display="none");$("dateSelect").style.display="none";
  $("monthlyResults").classList.add("show");
- renderRosterTable();renderWeekendRosterTable();
+ if(refreshRoster){renderRosterTable();renderWeekendRosterTable();}
  const weekdaySummary=weekdayDutySummary(query);
  const renderTable=rows=>`<div class="table-wrap"><table class="stats-table"><thead><tr><th style="width:22%">Tarih</th><th style="width:24%">Gün</th><th>Görev yeri</th><th>İsim</th></tr></thead><tbody>${rows.map(h=>`<tr><td>${new Date(h.date+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</td><td>${dateDay(h.date)}</td><td>${esc(h.category)}</td><td><strong>${esc(h.name)}</strong></td></tr>`).join("")}</tbody></table></div>`;
  const mainSection=hits.length
@@ -485,6 +485,16 @@ function attachRosterInputHandlers(bodyId){
        w[field]=value;
      }
      persistData();renderDutyStats();
+     // Keep the upper daily cards synchronized with edits made in the lower roster table.
+     if(bodyId==="rosterBody"){
+       $("dateSelect").value=date;
+       renderDaily();
+     }
+     // Refresh an active name search without rebuilding the editable table under the cursor.
+     const activeSearch=$("search").value.trim();
+     if(activeSearch && $("monthlyResults").classList.contains("show")){
+       monthlyNameSearch(activeSearch,false);
+     }
      $("tableSaved").textContent="Kaydedildi";
      clearTimeout(window.__tableSaveTimer);
      window.__tableSaveTimer=setTimeout(()=>$("tableSaved").textContent="",1500);
