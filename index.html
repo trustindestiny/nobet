@@ -372,12 +372,9 @@ function weekdayDutySummary(query){
   addDuty(d.date,d.gybu_2||[]);
   addDuty(d.date,d.gybu_7||[]);
  });
- // Weekend table: count assigned duty and extra work; exclude post-call assistants.
+ // From the separate weekend sheet, only the two Ek Mesai columns count as duty.
+ // Other weekend roster fields stay out of this search summary.
  data.weekend.forEach(w=>{
-  addDuty(w.date,w.expert);
-  addIcap(w.date,w.on_call_expert);
-  addDuty(w.date,w.mesai);
-  addDuty(w.date,w.on_call_assistants||[]);
   addDuty(w.date,w.extra_or||[]);
   addDuty(w.date,w.extra_2f||[]);
  });
@@ -391,8 +388,7 @@ function weekdayDutySummary(query){
   return result;
  };
  const dutyCounts=counts(dutyDays), icapCounts=counts(icapDays);
- const hasIcap=icapDays.size>0 || data.daily.some(d=>d.on_call&&matches(d.on_call)) ||
-   data.weekend.some(w=>w.on_call_expert&&matches(w.on_call_expert));
+ const hasIcap=icapDays.size>0 || data.daily.some(d=>d.on_call&&matches(d.on_call));
  // A weekend block is a complete Saturday-Sunday pair present in this month's roster.
  const rosterDates=new Set(data.daily.map(d=>d.date));
  const saturdays=data.daily.filter(d=>new Date(d.date+"T12:00:00").getDay()===6);
