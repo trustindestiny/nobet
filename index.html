@@ -256,11 +256,16 @@ footer{text-align:center;color:#8995a5;font-size:10px;margin-top:20px}
  .weekend-roster colgroup col:nth-child(8){width:14%!important}
 }
 
+
+/* Desktop PWA installation control */
+.install-btn{background:#eaf2ff!important;color:#213b60!important;border-color:#cbdcf2!important;font-weight:750!important}
+.install-btn:hover{background:#dceaff!important;border-color:#9fbee8!important}
+@media(max-width:700px){.install-btn{font-size:10px!important;padding:7px 8px!important}}
 </style></head>
 <body><main class="app">
 <header>
  <div class="brand"><div class="logo"><img src="./icons/zzz-icon.svg" alt="ZZZ uyku simgesi"></div><div><h1>NÖBET ASİSTANI</h1><div class="sub" id="monthLabel">Aralık 2026</div></div></div>
- <div class="actions"><button class="pill" id="installButton" type="button" hidden>Uygulamayı yükle</button><button class="pill primary" id="reset">Sıfırla</button></div>
+ <div class="actions"><button class="pill install-btn" id="installButton" type="button" hidden aria-label="Nöbet Asistanı uygulamasını bilgisayara veya telefona yükle">Bilgisayara yükle</button><button class="pill primary" id="reset">Sıfırla</button></div>
 </header>
 <div class="toolbar"><input id="search" type="search" placeholder="Aralık nöbet listesinde isim ara…" autocomplete="off"><button class="pill primary" id="searchButton" type="button">Ara</button><select id="dateSelect" aria-label="Tarih seç"></select></div>
 <section class="editor" id="editor">
@@ -790,33 +795,56 @@ renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();render
 
   let deferredInstallPrompt = null;
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) && !window.MSStream;
+  const isAndroid = /android/i.test(ua);
+  const isDesktop = !isIOS && !isAndroid;
 
   if (isStandalone) {
     installButton.hidden = true;
     return;
   }
 
+  // Masaüstünde yükleme düğmesini sürekli göster: desteklenen tarayıcılarda
+  // yerel kurulum penceresini açar, diğerlerinde doğru menü yolunu tarif eder.
+  if (isDesktop) {
+    installButton.hidden = false;
+    installButton.textContent = "Bilgisayara yükle";
+  }
+
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
     installButton.hidden = false;
-    installButton.textContent = "Uygulamayı yükle";
+    installButton.textContent = isDesktop ? "Bilgisayara yükle" : "Uygulamayı yükle";
   });
 
   if (isIOS) {
     installButton.hidden = false;
-    installButton.textContent = "Yükleme bilgisi";
+    installButton.textContent = "Ana ekrana ekle";
   }
 
   installButton.addEventListener("click", async () => {
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice.catch(() => null);
+      const choice = await deferredInstallPrompt.userChoice.catch(() => null);
       deferredInstallPrompt = null;
-      installButton.hidden = true;
-    } else if (isIOS) {
+      if (choice && choice.outcome === "accepted") installButton.hidden = true;
+      return;
+    }
+
+    if (isIOS) {
       alert("iPhone veya iPad'de Safari'nin Paylaş düğmesine dokunup “Ana Ekrana Ekle” seçeneğini kullanın.");
+    } else if (isDesktop && /edg/i.test(ua)) {
+      alert("Microsoft Edge: Sağ üstteki ⋯ menüsünü açın → Uygulamalar → Bu siteyi uygulama olarak yükle. Ardından “Yükle” seçeneğine dokunun.");
+    } else if (isDesktop && /chrome/i.test(ua)) {
+      alert("Google Chrome: Adres çubuğunun sağındaki yükleme simgesini kullanın. Simge görünmüyorsa ⋮ menüsü → Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle yolunu izleyin.");
+    } else if (isDesktop && /safari/i.test(ua)) {
+      alert("macOS Safari: Menü çubuğunda Dosya → Dock'a Ekle seçeneğini kullanın.");
+    } else if (isAndroid) {
+      alert("Android: Tarayıcının ⋮ menüsünü açıp “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullanın.");
+    } else {
+      alert("Bu tarayıcı doğrudan yükleme düğmesini desteklemiyor. Google Chrome veya Microsoft Edge ile Nöbet Asistanı sayfasını açıp tarayıcı menüsündeki “Uygulamayı yükle” seçeneğini kullanın.");
     }
   });
 
