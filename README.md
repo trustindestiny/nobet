@@ -14,6 +14,14 @@ Aralık 2026 nöbet çizelgesi. Masaüstü ve telefon uyumlu, yüklenebilir PWA.
 ## Uygulama
 https://trustindestiny.github.io/nobet/
 
+## Bilgisayara yükleme
+Uygulamayı Chrome veya Microsoft Edge ile açın ve üstteki **Bilgisayara yükle** düğmesine basın. Kurulum penceresi açılmazsa:
+- **Chrome (Windows/macOS):** Adres çubuğundaki yükleme simgesi veya ⋮ → Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle.
+- **Edge (Windows/macOS):** ⋯ → Uygulamalar → Bu siteyi uygulama olarak yükle.
+- **Safari (macOS Sonoma ve sonrası):** Dosya → Dock'a Ekle.
+
+Kurulumdan sonra uygulama bağımsız pencerede açılır; Windows'ta Başlat menüsüne, macOS'ta Dock'a eklenebilir.
+
 ## Telefona yükleme
 Android/Chrome: Uygulama sayfasındaki “Uygulamayı yükle” düğmesini kullanın. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.
 
