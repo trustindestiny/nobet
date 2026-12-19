@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Yalnızca nöbet belgesi okunup yazılabilir; giriş yoktur, bağlantıyı bilen herkes düzenleyebilir.
+    match /rosters/{rosterId} {
+      allow read: if true;
+      allow write: if rosterId == "aralik-2026"
+        && request.resource.data.keys().hasOnly(["data", "personGroups", "updatedAt"])
+        && request.resource.data.data is map
+        && request.resource.data.personGroups is map;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

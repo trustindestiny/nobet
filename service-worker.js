@@ -1,4 +1,4 @@
-const CACHE_NAME = "nobet-asistani-aralik-2026-v9";
+const CACHE_NAME = "nobet-asistani-aralik-2026-v10";
 const APP_ROOT = new URL("./", self.location.href);
 const CORE_ASSETS = [
   APP_ROOT.href,
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   new URL("./icons/zzz-icon.svg", self.location.href).href,
   new URL("./icons/icon-192.png", self.location.href).href,
   new URL("./icons/icon-512.png", self.location.href).href,
-  new URL("./icons/icon-180.png", self.location.href).href
+  new URL("./icons/icon-180.png", self.location.href).href,
+  new URL("./firebase-sync.js", self.location.href).href,
+  new URL("./firebase-config.js", self.location.href).href
 ];
 
 self.addEventListener("install", event => {

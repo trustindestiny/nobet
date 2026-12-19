@@ -402,10 +402,10 @@ $("saveEdit").addEventListener("click",()=>{
   if(!d){d={date,expert:"",on_call_expert:"",mesai:"",on_call_assistants:[],post_call_assistants:[],extra_or:[],extra_2f:[]};data.weekend.push(d);data.weekend.sort((a,b)=>a.date.localeCompare(b.date))}
   d.expert=$("vExpert").value.trim();d.on_call_expert=$("vWCall").value.trim();d.mesai=$("vWMesai").value.trim();d.on_call_assistants=split($("vWAssist").value);d.post_call_assistants=split($("vWPost").value);d.extra_or=split($("vWOR").value);d.extra_2f=split($("vW2F").value);
  }
- try{localStorage.setItem(KEY,JSON.stringify(data));$("saveStatus").textContent="Kaydedildi";setTimeout(()=>$("saveStatus").textContent="",2200)}catch(e){$("saveStatus").textContent="Kaydedilemedi: tarayıcı depolaması kapalı"}
+ try{localStorage.setItem(KEY,JSON.stringify(data));cloudPush();$("saveStatus").textContent="Kaydedildi";setTimeout(()=>$("saveStatus").textContent="",2200)}catch(e){$("saveStatus").textContent="Kaydedilemedi: tarayıcı depolaması kapalı"}
  renderRosterTable();renderDutyStats();
 });
-$("reset").addEventListener("click",()=>{if(confirm("Yaptığın tüm değişiklikler silinip orijinal Aralık 2026 listesi yüklensin mi?")){data=JSON.parse(JSON.stringify(ORIGINAL));localStorage.removeItem(KEY);renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();$("saveStatus").textContent="Orijinal liste yüklendi"}});
+$("reset").addEventListener("click",()=>{if(confirm("Yaptığın tüm değişiklikler silinip orijinal Aralık 2026 listesi yüklensin mi?")){data=JSON.parse(JSON.stringify(ORIGINAL));localStorage.removeItem(KEY);cloudPush();renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();$("saveStatus").textContent="Orijinal liste yüklendi"}});
 function normalizeName(s){return String(s||"").toLocaleUpperCase("tr-TR").trim()}
 function weekdayDutySummary(query){
  const q=normalizeName(query);
@@ -743,6 +743,7 @@ function renderDutyStats(){
  $("unifiedStats").querySelectorAll("[data-group-person]").forEach(sel=>sel.addEventListener("change",()=>{
   personGroups[sel.dataset.groupPerson]=sel.value;
   try{localStorage.setItem(PERSON_GROUP_KEY,JSON.stringify(personGroups))}catch(e){}
+  cloudPush();
   renderDutyStats();
  }));
  $("unifiedStats").querySelectorAll("[data-sort]").forEach(th=>th.addEventListener("click",()=>{
@@ -778,10 +779,19 @@ function renderDutyStats(){
  }));
 }
 $("closeDatesDialog")?.addEventListener("click",()=>$("datesDialog").close());
-function persistData(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn("Veri kaydedilemedi",e)}}
+function persistData(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn("Veri kaydedilemedi",e)}cloudPush()}
+// Firestore sync bridge: firebase-sync.js sets window.nobetCloud and calls nobetApplyRemote.
+function cloudPush(){try{window.nobetCloud?.push({data,personGroups})}catch(e){console.warn("Bulut kaydı başarısız",e)}}
+window.nobetApplyRemote=remote=>{
+ if(remote?.data){data=remote.data;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+ if(remote?.personGroups){personGroups=remote.personGroups;try{localStorage.setItem(PERSON_GROUP_KEY,JSON.stringify(personGroups))}catch(e){}}
+ renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();
+};
+window.nobetLocalState=()=>({data,personGroups});
 
 renderDaily();fillEditor();renderRosterTable();renderWeekendRosterTable();renderDutyStats();
 </script>
+<script type="module" src="./firebase-sync.js"></script>
 <script>
 (() => {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
